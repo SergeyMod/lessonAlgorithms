@@ -26,10 +26,11 @@ public class PerformanceMonitor {
         }
         
         // Принудительная сборка мусора
-        System.gc();
-        try {
-            Thread.sleep(100);
-        } catch (InterruptedException ignored) {}
+        // System.gc();
+        // System.gc();
+        // try {
+        //     Thread.sleep(100);
+        // } catch (InterruptedException ignored) {}
         
         
         long memBefore = getUsedHeapMemory();
@@ -41,6 +42,12 @@ public class PerformanceMonitor {
         }
 
         long timeEnd = System.nanoTime();
+        
+        // Принудительная сборка мусора
+        // System.gc();
+        // try {
+        //     Thread.sleep(100);
+        // } catch (InterruptedException ignored) {}
         long memAfter = getUsedHeapMemory();
         
         long avgTime = (timeEnd - timeStart) / iterations;

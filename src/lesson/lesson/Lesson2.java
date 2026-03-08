@@ -1,9 +1,14 @@
 package lesson.lesson;
+import java.io.InputStream;
 import java.util.Scanner;
 
 public class Lesson2 {
-    public static void run() {
-        Scanner scanner = new Scanner(System.in);
+    public static int run() {
+        return run(System.in);
+    }
+
+    public static int run(InputStream is) {
+        Scanner scanner = new Scanner(is);
         
         // Чтение размеров массивов
         int n1 = scanner.nextInt();
@@ -23,8 +28,9 @@ public class Lesson2 {
         scanner.close();
         
         // Подсчёт общих элементов
-        System.out.println("Совпадений " +  countCommonElements(arr1, arr2));
-        
+        int count = countCommonElements(arr1, arr2);
+        System.out.println(count);
+        return count;
     }
 
     public static int countCommonElements(int[] arr1, int[] arr2) {
@@ -46,7 +52,7 @@ public class Lesson2 {
                 j++;
             }
         }
-        
         return count;
     }
+    
 }

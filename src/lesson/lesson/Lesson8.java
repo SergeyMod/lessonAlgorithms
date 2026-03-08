@@ -1,13 +1,20 @@
 package lesson.lesson;
 import java.io.BufferedReader;
 import java.io.IOException;
+import java.io.InputStream;
 import java.io.InputStreamReader;
+import java.nio.charset.CharsetEncoder;
+import java.nio.charset.StandardCharsets;
 import java.util.ArrayList;
 import java.util.List;
 
 public class Lesson8 {
-    public static void run() throws IOException {
-        BufferedReader reader = new BufferedReader(new InputStreamReader(System.in));
+    public static List<String> run() throws IOException {
+        return run(System.in);
+    }
+
+    public static List<String> run(InputStream is) throws IOException {
+        BufferedReader reader = new BufferedReader(new InputStreamReader(is, StandardCharsets.UTF_8));
         
         // Читаем N
         int N = Integer.parseInt(reader.readLine().trim());
@@ -35,12 +42,14 @@ public class Lesson8 {
             }
             records.add(new Record(name, values));
         }
-        
+
+        //Сортируем записи
+        List<String> sortedNames = sortRecords(records, priority);
         // Выводим результат
-        for (String name : sortRecords(records, priority)) {
+        for (String name : sortedNames) {
             System.out.println(name);
         }
-        
+        return sortedNames;
     }
 
     public static List<String> sortRecords(List<Record> records, int[] priority) {
@@ -72,6 +81,4 @@ public class Lesson8 {
             this.values = values;
         }
     }
-
-    
 }

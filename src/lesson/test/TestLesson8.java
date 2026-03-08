@@ -32,38 +32,8 @@ public class TestLesson8 {
         testData.forEach((filePath, valueList) -> {
             result.put(filePath, new ArrayList<Boolean>());
             PerformanceMonitor.measure(() -> {
-                try (BufferedReader reader = new BufferedReader(
-                    new InputStreamReader(new FileInputStream(filePath), StandardCharsets.UTF_8))) {
-                
-                    // Читаем N
-                    int N = Integer.parseInt(reader.readLine().trim());
-                    
-                    // Читаем k
-                    int k = Integer.parseInt(reader.readLine().trim());
-                    
-                    // Читаем приоритет полей
-                    String[] priorityLine = reader.readLine().trim().split(" ");
-                    int[] priority = new int[k];
-                    for (int i = 0; i < k; i++) {
-                        priority[i] = Integer.parseInt(priorityLine[i]) - 1; // переводим в 0-индексацию
-                    }
-                    
-                    
-                    // Создаем список записей
-                    List<Record> records = new ArrayList<>();
-                    
-                    // Читаем N записей
-                    for (int i = 0; i < N; i++) {
-                        String[] parts = reader.readLine().trim().split(" ");
-                        String name = parts[0];
-                        int[] values = new int[k];
-                        for (int j = 0; j < k; j++) {
-                            values[j] = Integer.parseInt(parts[j + 1]);
-                        }
-                        records.add(new Record(name, values));
-                    }
-
-                    List<String> resultList = Lesson8.sortRecords(records, priority);
+                try {
+                    List<String> resultList = Lesson8.run(new FileInputStream(filePath));
                     if (resultList.size() == valueList.size()) {
                         for (int i = 0; i< resultList.size(); i++) {
                             result.get(filePath).add(resultList.get(i).equals(valueList.get(i)));

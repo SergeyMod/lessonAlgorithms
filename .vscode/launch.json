@@ -1,0 +1,13 @@
+{
+  "version": "0.2.0",
+  "configurations": [
+    {
+        "type": "java",
+        "name": "App",
+        "request": "launch",
+        "mainClass": "lesson.App",
+        "projectName": "lesson_84e804e3",
+        "vmArgs": "-Xms1g -Xmx1g -XX:G1HeapRegionSize=4m -XX:+UseG1GC -XX:MaxGCPauseMillis=500 -XX:-DisableExplicitGC -Xlog:gc*:file=gc.log -XX:InitiatingHeapOccupancyPercent=75"
+    }
+]
+}

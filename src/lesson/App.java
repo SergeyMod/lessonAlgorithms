@@ -2,6 +2,7 @@ package lesson;
 
 
 import lesson.test.*;
+import lesson.lesson.*;
 
 public class App {
     public static void main(String[] args) throws Exception {
@@ -11,8 +12,8 @@ public class App {
         
 
         // TestLesson2.run();
-        // TestLesson8.run();
-        TestLesson22.run();
+        TestLesson8.run();
+        // TestLesson22.run();
 
 
     }
