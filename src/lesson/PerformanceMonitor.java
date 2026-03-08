@@ -1,6 +1,4 @@
 package lesson;
-import java.util.ArrayList;
-import java.util.List;
 import java.util.function.Supplier;
 import java.lang.management.ManagementFactory;
 import java.lang.management.MemoryMXBean;
@@ -53,11 +51,6 @@ public class PerformanceMonitor {
         System.out.println("Среднее время: " + formatTime(avgTime));
         System.out.println("Память: " + formatMemory(memoryUsed));
         return result;
-    }
-    
-    private static long getUsedMemory() {
-        Runtime runtime = Runtime.getRuntime();
-        return runtime.totalMemory() - runtime.freeMemory();
     }
 
     private static String formatTime(long nanos) {
