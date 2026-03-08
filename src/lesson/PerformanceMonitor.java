@@ -1,5 +1,11 @@
 package lesson;
+import java.util.ArrayList;
+import java.util.List;
 import java.util.function.Supplier;
+import java.lang.management.ManagementFactory;
+import java.lang.management.MemoryMXBean;
+import java.lang.management.MemoryUsage;
+
 
 public class PerformanceMonitor {
     
@@ -15,6 +21,7 @@ public class PerformanceMonitor {
         if (iterations <= 0) {
             throw new IllegalArgumentException("iterations must be positive");
         }
+        
         // Прогрев JVM
         for (int i = 0; i < 3; i++) {
             task.get();
@@ -26,16 +33,17 @@ public class PerformanceMonitor {
             Thread.sleep(100);
         } catch (InterruptedException ignored) {}
         
-        long memBefore = getUsedMemory();
+        
+        long memBefore = getUsedHeapMemory();
         long timeStart = System.nanoTime();
         
         T result = null;
         for (int i = 0; i < iterations; i++) {
             result = task.get();
         }
-        
+
         long timeEnd = System.nanoTime();
-        long memAfter = getUsedMemory();
+        long memAfter = getUsedHeapMemory();
         
         long avgTime = (timeEnd - timeStart) / iterations;
         long memoryUsed = Math.max(0, memAfter - memBefore);
@@ -83,5 +91,11 @@ public class PerformanceMonitor {
         if (bytes < 1024 * 1024) return String.format("%.2f КБ", bytes / 1024.0);
         if (bytes < 1024 * 1024 * 1024) return String.format("%.2f МБ", bytes / (1024.0 * 1024.0));
         return String.format("%.2f ГБ", bytes / (1024.0 * 1024.0 * 1024));
+    }
+    private static final MemoryMXBean memoryBean = ManagementFactory.getMemoryMXBean();
+
+    private static long getUsedHeapMemory() {
+        MemoryUsage usage = memoryBean.getHeapMemoryUsage();
+        return usage.getUsed(); // Более точный показатель использованной heap-памяти
     }
 }
