@@ -12,8 +12,8 @@ public class App {
         
 
         // TestLesson2.run();
-        TestLesson8.run();
-        // TestLesson22.run();
+        // TestLesson8.run();
+        TestLesson22.run();
 
 
     }

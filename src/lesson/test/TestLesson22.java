@@ -26,9 +26,10 @@ public class TestLesson22 {
             PerformanceMonitor.measure(() -> {
                 try {
                     result.put(filePath, Lesson22.run(new FileInputStream(filePath)));
+                    
                 } catch (Exception e) {System.out.println(e);}
                 return null;
-            });
+            }, filePath);
         });
         result.forEach((filePath, res) -> {
             System.out.println(filePath + " " + res + " = " + testData.get(filePath) + " " + (res.equals(testData.get(filePath))));

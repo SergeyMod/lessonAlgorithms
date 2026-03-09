@@ -1,4 +1,5 @@
 package lesson;
+
 import java.util.function.Supplier;
 import java.lang.management.ManagementFactory;
 import java.lang.management.MemoryMXBean;

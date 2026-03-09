@@ -57,7 +57,7 @@ public class Lesson22 {
             // Находим первый противоречивый запрос
             lastResult = findFirstContradiction(queries, n);
         }
-
+        System.out.println(lastResult);
         return lastResult;
     }
     
@@ -67,20 +67,20 @@ public class Lesson22 {
      * @return количество первых непротиворечивых запросов (если все верны - возвращает количество запросов)
      */
     public static int findFirstContradiction(List<Query> queries, int n) {
-        // Collect unique indices from queries plus all prefix sum indices
+        // Коллекция уникальных индексов из запросов плюс все индексы суммы префиксов
         Set<Integer> coordsSet = new HashSet<>();
         
-        // Always add S[0]
+        // Всегда добавляем S[0]
         coordsSet.add(0);
         
-        // Add all indices from 0 to n (if small enough)
-        // This ensures we have the full chain of prefix sums for transitivity
+        // Добавляем все индексы от 0 до n (если они достаточно малы).
+        // Это гарантирует, что у нас есть полная цепочка префиксных сумм для транзитивности
         if (n <= 50000) {
             for (int i = 0; i <= n; i++) {
                 coordsSet.add(i);
             }
         } else {
-            // For large n, just add query endpoints
+            // Для больших n просто добавьте конечные точки запроса
             for (Query q : queries) {
                 coordsSet.add(q.l - 1);
                 coordsSet.add(q.r);
@@ -100,23 +100,23 @@ public class Lesson22 {
         // Создаем DSU для работы с четностью связей между переменными
         DSU dsu = new DSU(coordsList.size());
         
-        // Process queries in order
+        // Обрабатываем запросы по порядку
         for (int i = 0; i < queries.size(); i++) {
             Query q = queries.get(i);
             
-            // Get compressed indices for S[l-1] and S[r]
+            // Получяем сжатые индексы для S[l-1] и S[r]
             int u = coordToId.get(q.l - 1);
             int v = coordToId.get(q.r);
             
-            // Determine relation:
-            // relation = 0 means S[l-1] ≡ S[r] (even number of ones)
-            // relation = 1 means S[l-1] ≡ S[r] + 1 (odd number of ones)
+            // Определяем отношение:
+            // relation = 0 means S[l-1] ≡ S[r] (четное количество единиц)
+            // relation = 1 means S[l-1] ≡ S[r] + 1 (нечетное количество единиц)
             int relation = q.answer.equals("even") ? 0 : 1;
             
-            // Try to add new relation to DSU
-            // If impossible (contradiction with previous), return count of consistent queries
+            // Попробуем добавить новое отношение к DSU
+            // Если это невозможно (противоречие с предыдущим), верните количество согласованных запросов
             if (!dsu.union(u, v, relation)) {
-                return i; // i queries are consistent (indices 0 to i-1), query i causes contradiction
+                return i; // i запросы согласованы (индексы от 0 до i-1), запрос i вызывает противоречие
             }
         }
         
